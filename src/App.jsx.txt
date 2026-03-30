@@ -1,0 +1,159 @@
+import { useState } from 'react'
+
+function App() {
+  const [tareas, setTareas] = useState([
+    {
+      id: 1,
+      cliente: 'Donde Martín Restaurant',
+      titulo: 'Reel fin de semana',
+      plataforma: 'Instagram',
+      fecha: '2026-03-26',
+      estado: 'Pendiente',
+      responsable: 'Diseño'
+    },
+    {
+      id: 2,
+      cliente: 'Calypso',
+      titulo: 'Carrusel coctelería',
+      plataforma: 'Instagram + Facebook',
+      fecha: '2026-03-27',
+      estado: 'En proceso',
+      responsable: 'Copy'
+    }
+  ])
+
+  const [nuevaTarea, setNuevaTarea] = useState({
+    cliente: '',
+    titulo: '',
+    plataforma: '',
+    fecha: '',
+    estado: 'Pendiente',
+    responsable: ''
+  })
+
+  function manejarCambio(e) {
+    const { name, value } = e.target
+    setNuevaTarea({
+      ...nuevaTarea,
+      [name]: value
+    })
+  }
+
+  function agregarTarea(e) {
+    e.preventDefault()
+
+    if (!nuevaTarea.cliente || !nuevaTarea.titulo || !nuevaTarea.fecha) {
+      alert('Completa cliente, título y fecha')
+      return
+    }
+
+    const tareaConId = {
+      id: Date.now(),
+      ...nuevaTarea
+    }
+
+    setTareas([tareaConId, ...tareas])
+
+    setNuevaTarea({
+      cliente: '',
+      titulo: '',
+      plataforma: '',
+      fecha: '',
+      estado: 'Pendiente',
+      responsable: ''
+    })
+  }
+
+  return (
+    <div style={{ padding: '30px', fontFamily: 'Arial', maxWidth: '900px', margin: '0 auto' }}>
+      <h1>Planificador de contenido</h1>
+
+      <form
+        onSubmit={agregarTarea}
+        style={{
+          display: 'grid',
+          gap: '10px',
+          marginTop: '20px',
+          marginBottom: '30px',
+          padding: '20px',
+          border: '1px solid #ddd',
+          borderRadius: '12px'
+        }}
+      >
+        <input
+          type="text"
+          name="cliente"
+          placeholder="Cliente"
+          value={nuevaTarea.cliente}
+          onChange={manejarCambio}
+        />
+
+        <input
+          type="text"
+          name="titulo"
+          placeholder="Título del contenido"
+          value={nuevaTarea.titulo}
+          onChange={manejarCambio}
+        />
+
+        <input
+          type="text"
+          name="plataforma"
+          placeholder="Plataforma"
+          value={nuevaTarea.plataforma}
+          onChange={manejarCambio}
+        />
+
+        <input
+          type="date"
+          name="fecha"
+          value={nuevaTarea.fecha}
+          onChange={manejarCambio}
+        />
+
+        <select
+          name="estado"
+          value={nuevaTarea.estado}
+          onChange={manejarCambio}
+        >
+          <option>Pendiente</option>
+          <option>En proceso</option>
+          <option>Aprobado</option>
+          <option>Publicado</option>
+        </select>
+
+        <input
+          type="text"
+          name="responsable"
+          placeholder="Responsable"
+          value={nuevaTarea.responsable}
+          onChange={manejarCambio}
+        />
+
+        <button type="submit">Agregar tarea</button>
+      </form>
+
+      <div style={{ display: 'grid', gap: '15px' }}>
+        {tareas.map((tarea) => (
+          <div
+            key={tarea.id}
+            style={{
+              border: '1px solid #ddd',
+              borderRadius: '12px',
+              padding: '16px'
+            }}
+          >
+            <h3>{tarea.titulo}</h3>
+            <p><strong>Cliente:</strong> {tarea.cliente}</p>
+            <p><strong>Plataforma:</strong> {tarea.plataforma}</p>
+            <p><strong>Fecha:</strong> {tarea.fecha}</p>
+            <p><strong>Estado:</strong> {tarea.estado}</p>
+            <p><strong>Responsable:</strong> {tarea.responsable}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default App
